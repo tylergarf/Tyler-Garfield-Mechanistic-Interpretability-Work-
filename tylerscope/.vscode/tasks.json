@@ -1,0 +1,59 @@
+// Tasks are saved terminal commands. Run them with Cmd+Shift+P -> "Tasks: Run Task",
+// or press Cmd+Shift+B to run the default one ("Start tylerscope").
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      // Start the FastAPI backend on port 8000. --reload restarts it whenever a .py file is saved.
+      "label": "Backend",
+      "type": "shell",
+      // Run uvicorn with the interpreter chosen in "Python: Select Interpreter", so the right packages are used.
+      "command": "${command:python.interpreterPath} -m uvicorn tylerscope.app:app --reload --port 8000",
+      // Run from backend/ so `tylerscope` is importable.
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      // Give it its own terminal panel.
+      "presentation": { "panel": "dedicated", "group": "servers" },
+      // No error parsing; output just shows in the terminal.
+      "problemMatcher": []
+    },
+    {
+      // Start the same backend with fake data (no model load) for quick UI work.
+      "label": "Backend (fake data)",
+      "type": "shell",
+      // TYLERSCOPE_FAKE=1 switches app.py to the FakeEngine.
+      "command": "TYLERSCOPE_FAKE=1 ${command:python.interpreterPath} -m uvicorn tylerscope.app:app --reload --port 8000",
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "presentation": { "panel": "dedicated", "group": "servers" },
+      "problemMatcher": []
+    },
+    {
+      // Start the Vite dev server on port 5173 (it forwards /api calls to the backend).
+      "label": "Frontend",
+      "type": "shell",
+      // The "dev" script in frontend/package.json runs vite.
+      "command": "npm run dev",
+      "options": { "cwd": "${workspaceFolder}/frontend" },
+      "presentation": { "panel": "dedicated", "group": "servers" },
+      "problemMatcher": []
+    },
+    {
+      // Type-check the frontend and build it, to catch TypeScript errors.
+      "label": "Frontend: type check + build",
+      "type": "shell",
+      "command": "npm run build",
+      "options": { "cwd": "${workspaceFolder}/frontend" },
+      // Turn TypeScript errors into clickable entries in the Problems panel.
+      "problemMatcher": ["$tsc"]
+    },
+    {
+      // Start both servers side by side with one command.
+      "label": "Start tylerscope",
+      // Run the two tasks below at the same time instead of one after the other.
+      "dependsOrder": "parallel",
+      "dependsOn": ["Backend", "Frontend"],
+      // Make this the task Cmd+Shift+B runs.
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    }
+  ]
+}

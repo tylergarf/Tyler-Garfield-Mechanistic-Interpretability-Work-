@@ -1,0 +1,28 @@
+// Debug configurations: pick one in the Run and Debug sidebar (Cmd+Shift+D) and press F5.
+// Unlike the "Backend" task, these let you set breakpoints by clicking left of a line number.
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      // Run the backend under the debugger. No --reload: the debugger needs one stable process.
+      "name": "Backend (debug)",
+      "type": "debugpy",
+      "request": "launch",
+      // Equivalent to `python -m uvicorn tylerscope.app:app --port 8000`.
+      "module": "uvicorn",
+      "args": ["tylerscope.app:app", "--port", "8000"],
+      "cwd": "${workspaceFolder}/backend",
+      // Only stop in our code, not inside FastAPI or MLX.
+      "justMyCode": true
+    },
+    {
+      // Debug the smoke test script (handy when trying a new model).
+      "name": "Smoke test mlxterp",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/scripts/smoke_test_mlxterp.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    }
+  ]
+}

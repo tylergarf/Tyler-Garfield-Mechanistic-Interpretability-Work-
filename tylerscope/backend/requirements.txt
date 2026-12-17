@@ -1,0 +1,9 @@
+# Web server
+fastapi>=0.115
+uvicorn[standard]>=0.30
+numpy>=1.26
+# Model + interpretability hooks (Apple Silicon only; not needed for TYLERSCOPE_FAKE=1)
+mlx>=0.22
+mlx-lm>=0.22
+# mlxterp isn't on PyPI yet, so pip installs it straight from its GitHub repo.
+mlxterp @ git+https://github.com/coairesearch/mlxterp.git

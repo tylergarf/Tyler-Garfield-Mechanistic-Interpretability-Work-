@@ -1,0 +1,11 @@
+// VS Code offers to install these when the folder is opened.
+{
+  "recommendations": [
+    // Python support: running, debugging, picking an interpreter.
+    "ms-python.python",
+    // Fast autocomplete and type checking for Python.
+    "ms-python.vscode-pylance",
+    // The Python debugger used by launch.json.
+    "ms-python.debugpy"
+  ]
+}

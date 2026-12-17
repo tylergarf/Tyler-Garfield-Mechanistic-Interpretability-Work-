@@ -1,0 +1,14 @@
+// Workspace settings: VS Code applies these whenever this folder is open.
+{
+  // No interpreter path is stored here, so the repo has no personal paths and works on any machine.
+  // Pick your environment once with Cmd+Shift+P -> "Python: Select Interpreter"; VS Code remembers the
+  // choice for this folder, and tasks.json / launch.json use whatever you picked.
+  // Let Pylance find the tylerscope package inside backend/ so imports resolve and autocomplete works.
+  "python.analysis.extraPaths": ["${workspaceFolder}/backend"],
+  // Open new terminals with that environment already activated.
+  "python.terminal.activateEnvironment": true,
+  // Use the TypeScript version installed in frontend/node_modules, matching what `npm run build` uses.
+  "typescript.tsdk": "frontend/node_modules/typescript/lib",
+  // Hide clutter in the file explorer.
+  "files.exclude": { "**/__pycache__": true, "**/node_modules": true }
+}

@@ -2,4 +2,4 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 .DS_Store
-figures/single_pass/focus_window_layer_*.png
+updated_summer_manual_foward/figures/single_pass/focus_window_layer_*.png

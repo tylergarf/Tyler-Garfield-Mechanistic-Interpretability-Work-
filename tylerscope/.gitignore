@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+frontend/dist/
+.DS_Store
+
+# Captured activation vectors (large; recreated by notebooks/02_topic_direction_capture.ipynb)
+data/*.npz

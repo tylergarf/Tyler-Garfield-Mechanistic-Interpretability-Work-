@@ -1,0 +1,166 @@
+/* The look of the page. Each block is "selector { property: value; }": the selector says WHICH elements
+   (".panel" = anything with className="panel"), and the properties say how they look. */
+
+/* :root is the whole page: dark colour scheme, Apple's system font, dark background, light text. */
+:root {
+  color-scheme: dark;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  background: #111317;
+  color: #e6e6e6;
+}
+/* Remove the browser's default margin around the page. */
+body { margin: 0; }
+/* The app container: some padding, and centred with a maximum width on big screens. */
+.app { padding: 16px 24px; max-width: 1600px; margin: 0 auto; }
+/* The top bar: a row (flex) of items with gaps, vertically centred, wrapping on narrow windows. */
+header { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+/* The title: smaller than the browser's default heading. */
+header h1 { font-size: 20px; margin: 0 8px 0 0; }
+/* All form controls share one dark style instead of the browser's light defaults. */
+select, input, textarea, button {
+  font: inherit; color: inherit; background: #1b1e24; border: 1px solid #333842; border-radius: 6px; padding: 6px 8px;
+}
+/* Keep the max-tokens box narrow. */
+input[type="number"] { width: 70px; }
+/* The Run button is blue and shows a pointer cursor. */
+button { background: #3b6fd8; border-color: #3b6fd8; cursor: pointer; padding: 6px 18px; }
+/* A disabled button fades out. */
+button:disabled { opacity: 0.5; cursor: default; }
+/* The orange "FAKE DATA MODE" badge. */
+.badge { background: #8a5a00; padding: 2px 8px; border-radius: 4px; font-size: 12px; }
+/* Warning boxes (e.g. "untested model"). */
+.notice { margin-top: 12px; padding: 8px 12px; background: #2a2414; border-radius: 6px; }
+/* Error boxes and error panels turn red. */
+.notice.error, .panel.error { background: #3a1717; }
+/* The slider row: three sliders side by side. */
+.inspector-controls { display: flex; gap: 24px; margin: 16px 0; }
+/* One slider: label above the bar, each slider taking an equal share of the row. */
+.slider { display: flex; flex-direction: column; flex: 1; gap: 4px; }
+/* The three columns: a grid with three equal-width columns. */
+.columns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+/* One column stacks its contents vertically. min-width: 0 lets long tokens wrap instead of widening the column. */
+.column { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+/* The column letter heading. */
+.prompt-column h3 { margin: 0 0 6px; }
+/* The prompt box fills the column width and can only be resized vertically. */
+.prompt-column textarea { width: 100%; box-sizing: border-box; resize: vertical; }
+/* Space above the generated output. */
+.output { margin-top: 8px; }
+/* The small grey token-count caption. */
+.output-meta { font-size: 12px; opacity: 0.7; margin-bottom: 4px; }
+/* The generated tokens: keep their spaces/newlines, and scroll if the answer is long. */
+.token-stream { line-height: 1.7; white-space: pre-wrap; max-height: 220px; overflow-y: auto; }
+/* Each token is clickable. */
+.token { cursor: pointer; border-radius: 3px; }
+/* Highlight a token under the mouse. */
+.token:hover { background: #2b3140; }
+/* The selected token is blue. */
+.token.selected { background: #3b6fd8; }
+/* The visual panels: a slightly lighter box with rounded corners. */
+.panel { background: #181b21; border: 1px solid #2a2e37; border-radius: 8px; padding: 10px 12px; font-size: 14px; }
+/* Stub panels get a dashed border so unfinished work is obvious. */
+.panel.stub { border-style: dashed; }
+/* The full-width comparison panel sits a little below the columns. */
+.panel.wide { margin-top: 16px; }
+/* The small orange "VISUAL STUB" label. */
+.stub-label { font-size: 11px; letter-spacing: 0.06em; color: #d9a440; margin-bottom: 6px; }
+/* Inline code (e.g. a token string) gets a subtle background. */
+code { background: #232731; padding: 0 4px; border-radius: 3px; }
+
+/* ===================== Attention camera cards ===================== */
+/* One card: a box like .panel, holding a heatmap and its legend. */
+.card { background: #181b21; border: 1px solid #2a2e37; border-radius: 8px; padding: 10px 12px; font-size: 13px; }
+/* Card title row: title left, "updating…" right. */
+.card-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+/* Card titles. */
+.card-header h4 { margin: 0; font-size: 14px; font-weight: 500; }
+/* The "updating…" note. */
+.card-status { font-size: 12px; color: #d9a440; }
+/* The heatmap fills the card's width and stays square; "pixelated" keeps cells crisp when scaled. */
+.heatmap { width: 100%; aspect-ratio: 1; display: block; image-rendering: pixelated; cursor: crosshair; border-radius: 4px; }
+/* The lag-profile chart fills the card's width at a fixed shape. */
+.lag-chart { width: 100%; aspect-ratio: 480 / 90; display: block; }
+/* Legend rows under each map. */
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 6px; font-size: 12px; color: #a8adb7; }
+/* One legend entry: swatch then label. */
+.legend-item { display: inline-flex; align-items: center; gap: 6px; }
+/* The colour swatch (a short bar so ramps show their gradient). */
+.legend-swatch { display: inline-block; width: 36px; height: 10px; border-radius: 2px; }
+/* Small heading inside a card (above the lag chart). */
+.sub-heading { margin: 10px 0 4px; font-size: 12px; color: #a8adb7; }
+/* The list of camera picks under the attention map. */
+.pick-list p { margin: 6px 0 0; line-height: 1.5; }
+/* Exact numbers for the hovered cell. */
+.hover-readout { font-size: 12px; line-height: 1.6; min-height: 20px; }
+/* Muted helper text. */
+.muted { color: #8a8f99; }
+/* Smaller text. */
+.small { font-size: 12px; }
+
+/* ===================== Controls section ===================== */
+/* Space around the whole section. */
+.controls-section { margin-top: 16px; }
+/* Section headings (Controls, How the attention camera works). */
+.controls-section h2, .explanations-section h2 { font-size: 16px; font-weight: 500; margin: 0 0 8px; }
+/* Groups side by side, wrapping on narrow windows. */
+.control-groups { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start; }
+/* One group: a bordered box whose legend names the card it controls. */
+.control-group { border: 1px solid #333842; border-radius: 8px; padding: 8px 14px 12px; display: flex; flex-direction: column; gap: 10px; min-width: 280px; }
+/* The group's title. */
+.control-group legend { padding: 0 6px; font-size: 13px; color: #d9a440; }
+/* One control: label above input. */
+.control { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+/* Radio and checkbox labels sit on one line. */
+.inline { display: flex; align-items: center; gap: 4px; flex-direction: row; }
+/* One-line explanations under a control. */
+.hint { font-size: 12px; color: #8a8f99; }
+
+/* ===================== Explanations section ===================== */
+/* Space above the section. */
+.explanations-section { margin-top: 24px; }
+/* One collapsible group per card. */
+.explanations-section details { border: 1px solid #2a2e37; border-radius: 8px; padding: 8px 14px; margin-bottom: 8px; background: #15171c; }
+/* The clickable title of each group. */
+.explanations-section summary { cursor: pointer; font-weight: 500; }
+/* Readable line spacing for the explanation text. */
+.explanations-section p, .explanations-section li { line-height: 1.6; font-size: 14px; }
+/* Display equations get a little breathing room and scroll sideways if they're wider than the page. */
+.equation.block { display: block; margin: 6px 0; overflow-x: auto; }
+
+/* ===================== Magnifying lens ===================== */
+/* The map's wrapper: "relative" lets the lens be positioned inside it. */
+.heatmap-wrap { position: relative; }
+/* The lens: floats over the map, round, outlined, and lets the mouse pass through to the map underneath. */
+.heatmap-lens { position: absolute; border-radius: 50%; border: 2px solid #d9a440; pointer-events: none; z-index: 2; }
+
+/* ===================== Playback row ===================== */
+/* One row of playback controls under the sliders, wrapping on narrow windows. */
+.playback-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin: -4px 0 12px; font-size: 13px; }
+/* The hold-time slider stays compact. */
+.playback-row input[type="range"] { width: 120px; }
+
+/* ===================== Token ranking card ===================== */
+/* The scan button and progress bar on one line. */
+.scan-controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+/* Progress text next to the bar. */
+.scan-progress { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; }
+/* The ranking table fills the card and stays compact. */
+.ranking-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12px; }
+/* Header and cell spacing, with a hairline between rows. */
+.ranking-table th, .ranking-table td { text-align: left; padding: 3px 6px; border-bottom: 1px solid #2a2e37; }
+/* Header text is muted. */
+.ranking-table th { color: #a8adb7; font-weight: 500; }
+/* Highlighted warning when the ranking no longer matches the settings. */
+.stale-note { color: #d9a440; font-size: 12px; }
+/* Error message text. */
+.error-text { color: #ff8a8a; font-size: 12px; }
+/* A button that looks like a link (for "Show all"). */
+.link-button { background: none; border: none; color: #6aa9ff; padding: 4px 0; cursor: pointer; }
+
+/* ===================== Explanation diagrams ===================== */
+/* Each diagram sits above its equations, scaled to the section's width but never huge. */
+.explain-figure { margin: 10px 0 14px; }
+/* The drawing scales with its viewBox. */
+.explain-figure svg { display: block; width: 100%; max-width: 720px; height: auto; }
+/* The one-line caption under it. */
+.explain-figure figcaption { font-size: 13px; color: #a8adb7; margin-top: 6px; max-width: 720px; line-height: 1.5; }

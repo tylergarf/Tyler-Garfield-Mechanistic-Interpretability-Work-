@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- This is the single HTML page the browser loads. React fills in everything else. -->
+<html lang="en">
+  <head>
+    <!-- Use UTF-8 so tokens with accents, emoji, or symbols display correctly. -->
+    <meta charset="UTF-8" />
+    <!-- Make the page size itself to the window instead of pretending to be a wide desktop. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- The text shown in the browser tab. -->
+    <title>tylerscope</title>
+  </head>
+  <body>
+    <!-- An empty box. main.tsx tells React to draw our whole app inside this div. -->
+    <div id="root"></div>
+    <!-- Load our code. type="module" lets it use import/export; Vite handles the .tsx file. -->
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

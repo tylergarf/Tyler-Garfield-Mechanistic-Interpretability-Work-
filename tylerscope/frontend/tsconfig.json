@@ -1,0 +1,26 @@
+// TypeScript's settings. (tsconfig files allow comments even though they look like JSON.)
+// TypeScript only CHECKS our code here; Vite does the actual conversion to JavaScript.
+{
+  "compilerOptions": {
+    // Assume a modern browser, so we can use modern JavaScript features without converting them.
+    "target": "ES2022",
+    // Tell TypeScript which built-in definitions exist: modern JavaScript plus the browser's DOM (document, fetch, atob...).
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    // Use modern import/export syntax.
+    "module": "ESNext",
+    // Resolve imports the way bundlers like Vite do.
+    "moduleResolution": "bundler",
+    // Understand JSX and use React's automatic JSX transform (no need to import React in every file).
+    "jsx": "react-jsx",
+    // Turn on all the strict checks: this is what catches bugs like "this value might be undefined".
+    "strict": true,
+    // Only check types; don't write any output files (Vite produces the real build).
+    "noEmit": true,
+    // Don't type-check the libraries' own definition files, which saves time.
+    "skipLibCheck": true,
+    // Require each file to be convertible on its own, which is how Vite processes files.
+    "isolatedModules": true
+  },
+  // Only check files inside src/.
+  "include": ["src"]
+}
